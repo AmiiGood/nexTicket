@@ -1,0 +1,17 @@
+# Dependencias
+client/node_modules/
+server/node_modules/
+
+# Variables de entorno
+server/.env
+client/.env
+
+# Uploads
+server/src/uploads/*
+!server/src/uploads/.gitkeep
+
+# Build
+client/dist/
+
+# Logs
+*.log
