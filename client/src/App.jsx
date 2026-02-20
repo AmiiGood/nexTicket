@@ -9,6 +9,7 @@ import TicketDetail from "./pages/TicketDetail";
 import Admin from "./pages/Admin";
 import TicketNew from "./pages/TicketNew";
 import Profile from "./pages/Profile";
+import Notifications from "./pages/Notifications";
 
 const queryClient = new QueryClient();
 
@@ -65,6 +66,14 @@ export default function App() {
               element={
                 <PrivateRoute>
                   <Profile />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/notifications"
+              element={
+                <PrivateRoute>
+                  <Notifications />
                 </PrivateRoute>
               }
             />

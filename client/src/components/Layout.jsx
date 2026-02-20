@@ -797,17 +797,31 @@ export default function Layout({ children }) {
                     notifications.slice(0, 10).map((n) => (
                       <div
                         key={n.id}
+                        onClick={() => {
+                          navigate(`/tickets/${n.ticket_id}`);
+                          setShowNotifications(false);
+                        }}
                         style={{
                           padding: "12px 16px",
                           borderBottom: "1px solid #f9f9f9",
                           background: n.read ? "#fff" : "#fafaf9",
+                          cursor: "pointer",
+                          transition: "background 0.15s",
                         }}
+                        onMouseEnter={(e) =>
+                          (e.currentTarget.style.background = "#f4f4f5")
+                        }
+                        onMouseLeave={(e) =>
+                          (e.currentTarget.style.background = n.read
+                            ? "#fff"
+                            : "#fafaf9")
+                        }
                       >
                         <p
                           style={{
                             margin: 0,
                             fontSize: 13,
-                            fontWeight: 500,
+                            fontWeight: n.read ? 400 : 500,
                             color: "#18181b",
                           }}
                         >
@@ -820,11 +834,50 @@ export default function Layout({ children }) {
                             color: "#a1a1aa",
                           }}
                         >
-                          {n.type.replace(/_/g, " ")}
+                          {n.type === "status_changed"
+                            ? "Estado actualizado"
+                            : n.type === "ticket_assigned"
+                              ? "Ticket asignado"
+                              : n.type === "comment_added"
+                                ? "Nuevo comentario"
+                                : n.type === "sla_warning"
+                                  ? "⚠ SLA por vencer"
+                                  : n.type}
+                          {" · "}
+                          {new Date(n.created_at).toLocaleString("es-MX", {
+                            day: "2-digit",
+                            month: "short",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
                         </p>
                       </div>
                     ))
                   )}
+                  <div
+                    style={{
+                      padding: "10px 16px",
+                      borderTop: "1px solid #f4f4f5",
+                      textAlign: "center",
+                    }}
+                  >
+                    <button
+                      onClick={() => {
+                        navigate("/notifications");
+                        setShowNotifications(false);
+                      }}
+                      style={{
+                        fontSize: 12,
+                        color: "#6366f1",
+                        background: "none",
+                        border: "none",
+                        cursor: "pointer",
+                        fontFamily: "'DM Sans', sans-serif",
+                      }}
+                    >
+                      Ver todas las notificaciones
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
